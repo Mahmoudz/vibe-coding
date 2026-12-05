@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://zalt.me/images/books/vibe-coding-cover.png" alt="Vibe Coding with Confidence" width="280" />
+<img src="https://zalt.me/images/books/vibe-coding-cover.png" alt="Vibe Coding with Confidence" width="440" />
 
 # Vibe Coding with Confidence
 
