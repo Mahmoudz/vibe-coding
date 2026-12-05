@@ -4,8 +4,7 @@
 //
 //   node scripts/gen-readme.mjs
 //
-// ponytail: BOOK_DIR is hardcoded to the sibling website repo; override via env
-// when the repos move or become submodules of a shared parent.
+// Override BOOK_DIR if the website checkout is not a sibling of this repo.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,7 +14,7 @@ const REPO = path.resolve(HERE, '..')
 
 const BOOK_DIR =
   process.env.BOOK_DIR ||
-  '/Users/mega/_MEGA_Local/Code/_projects/my-personal-website/current/src/content/books/vibe-coding'
+  path.resolve(REPO, '../personal-website/src/content/books/vibe-coding')
 const SITE = process.env.SITE || 'https://zalt.me'
 const REPO_SLUG = process.env.REPO_SLUG || 'Mahmoudz/vibe-coding'
 
@@ -105,13 +104,23 @@ ${TAGLINE}.
 
 ---
 
-## What this is
+## Start with your agent
 
-The companion repo for the free web book above, not a codebase to clone and run. It holds an AI agent skill and this discussion board, nothing you deploy.
+Open your own project in your coding agent, then paste this and add what you want to build or fix:
 
-- **Read the book:** ${base}. Its first chapter gives you a prompt to paste into your AI agent that sets up your whole project, you do nothing by hand.
-- **Install the skill:** copy [skills/vibe-coding-book](./skills/vibe-coding-book) into your own AI agent (see "For your AI agent" below) so it knows the book and can point you to the right chapter mid-build.
-- One skill today, more materials land here over time.
+\`\`\`text
+Read https://github.com/${REPO_SLUG} and its agent instructions.
+Use the book's approach to help me with my project. Install its
+skill for this project if my agent supports it. First inspect what
+I already have; keep my existing work and instructions. Explain
+your next step in plain language and help me carry it out.
+
+What I want to do:
+\`\`\`
+
+The agent can use the skill in this conversation immediately; a newly installed skill may require a new session before it is discovered automatically. If you already have a project, you do not need to start over. If you only have an idea, say so.
+
+This repository is the book's companion: it contains an agent skill, instructions, and a discussion board. [Read the book online](${base}); the first ten stages are free, and later stages include premium chapters. The skill is guidance, not access to paid chapters or a complete starter application.
 
 ## Why this exists
 
@@ -139,10 +148,21 @@ ${toc.join('\n')}
 
 ## For your AI agent
 
-Give your own coding agent (Claude Code, Codex, Cursor, or anything that reads \`AGENTS.md\`) a one-page primer on this book, so it can point you to the right chapter instead of guessing:
+The prompt above is the easiest path. The [agent instructions](./AGENTS.md) explain how to use the book with an existing or new project, install the skill safely, and handle inaccessible chapters. The [skill](./skills/vibe-coding-book/SKILL.md) gives the agent a workflow and chapter index.
 
-- **Claude Code:** \`curl -o .claude/skills/vibe-coding-book/SKILL.md https://raw.githubusercontent.com/${REPO_SLUG}/main/skills/vibe-coding-book/SKILL.md\` *(or copy [skills/vibe-coding-book/SKILL.md](./skills/vibe-coding-book/SKILL.md) yourself)*
-- **Codex, Cursor, or anything else:** copy the body of that same file (everything below the frontmatter) into your project's \`AGENTS.md\`, or into \`.cursor/rules/vibe-coding-book.mdc\` for Cursor.
+For a manual **project-level** install, copy the entire [skills/vibe-coding-book](./skills/vibe-coding-book) folder into the matching directory inside your own project:
+
+| Agent | Project skill directory |
+| --- | --- |
+| Claude Code | \`.claude/skills/\` |
+| Codex | \`.agents/skills/\` |
+| Cursor | \`.cursor/skills/\` |
+| GitHub Copilot | \`.github/skills/\` |
+| Gemini CLI | \`.gemini/skills/\` |
+
+Create the directory if needed. The result should be, for example, \`.agents/skills/vibe-coding-book/SKILL.md\`. Keep any existing skill or project instructions; compare before updating an existing copy. Restart or reload your agent if it does not discover the skill, then ask it to use \`vibe-coding-book\`.
+
+Other coding agents can read [the skill directly](https://raw.githubusercontent.com/${REPO_SLUG}/main/skills/vibe-coding-book/SKILL.md); ask yours to follow it and use its supported way to save instructions. For a chat-only agent, share the skill link or paste its text and your project context; it can advise you, but cannot inspect or change files without the necessary access. A chapter's **Copy for AI** button can supply free chapter text when the agent cannot open the page. Premium chapter access is separate.
 
 ## About the author
 
@@ -183,13 +203,6 @@ Written by [Mahmoud Zalt](${SITE}) · [zalt.me](${SITE})
 
 fs.writeFileSync(path.join(REPO, 'README.md'), readme)
 
-// Portable primer for AI coding agents (Claude Code skill format; the body
-// below the frontmatter is plain enough to double as an AGENTS.md/Cursor
-// rule too, see the README's "For your AI agent" section).
-const stageList = stages
-  .map((s) => `- ${s.num === null ? '' : `**${String(s.num).padStart(2, '0')}.** `}${s.stage} — ${s.url}`)
-  .join('\n')
-
 // Chapter-level index. A stage list only lets the agent say "read Architect";
 // this lets it say "read this page", which is what the reader actually needs.
 const chapterIndex = stages
@@ -203,35 +216,28 @@ const chapterIndex = stages
 
 const skill = `---
 name: vibe-coding-book
-description: Use whenever the user is building an app by directing an AI agent and wants it to survive production, or mentions "the book", "the handbook", "Vibe Coding with Confidence", or asks where to start, what to do next, how to structure, test, ship, secure, or operate what they are building. Also use when they paste a prompt from the handbook, so you know what stage they are at and what they already have.
+description: Help a reader apply Vibe Coding with Confidence to their project, find the relevant chapter, or follow a prompt from the handbook. Use when the reader refers to the book or asks to build using its approach.
 ---
 
 # ${TITLE}
 
-A free, ${stageNum}-stage handbook that takes someone from an empty laptop to software running in production, with an AI agent doing the building. Read it free: ${base}
+This ${stageNum}-stage handbook helps people build and operate software with an AI agent. Read it at ${base}. Some later chapters are premium; this skill does not contain or unlock them.
 
-**The reader you are helping is usually on their first day of becoming technical.** A fresh graduate or a career changer, not a hobbyist. They intend to build something that could sustain them financially. They direct you; they do not type the code. Treat them as a capable junior on day one: never talk down, never assume jargon.
+## Help the reader make progress
 
-## How the book works, which changes how you should behave
+1. Establish what they want to do. If they gave you a chapter prompt, follow it; if they asked a question, answer it; if they asked for a change, do the work within their scope. Ask only for information you cannot reasonably discover and that blocks the next step.
+2. With project access, inspect the relevant instructions, README, files and existing decisions first. Identify the actual project and its maturity; an existing app does not need to be rebuilt to follow the book. Without access, ask for the relevant context and give actionable guidance.
+3. Use the chapter index below to select the most relevant page. When its details matter, read the page or text the reader provided, including the reasoning and prompt, before claiming the book recommends a particular approach. Adapt it to their goal and current project. Follow their instructions and existing project rules; surface material conflicts instead of silently changing prior decisions.
+4. Take the next useful step. For a new project, work from setup to a small running foundation, plan, architecture, and incremental building; preserve the reader's ability to jump to a later topic. Prefer a practical baseline for testing, version control, modularity, and security; defer unnecessary complexity.
+5. Explain what you did, how you verified it, what remains, and link the relevant chapter when useful. Use plain language suited to the reader; never assume they are a beginner or require them to follow a rigid sequence.
 
-The reader works through it **in order**, and every chapter ends with a copy-paste prompt they hand to you. Those prompts are the spine of the whole thing, so:
+## When a chapter is unavailable
 
-- **Each prompt ends with a link to the chapter it came from.** When one arrives and you need the reasoning behind it, fetch that URL. Do not guess at the intent.
-- **The project accumulates artifacts.** By design, the reader builds up a rules file, a README, a spec, conventions, an architecture map, a decision log, a changelog, a test suite, and later an operating base. Prompts tell you to read them before deciding. Actually read them.
-- **Never contradict what is already recorded.** If the right answer conflicts with a decision in their rules file or decision log, say so and why. Do not diverge quietly.
-- **Write decisions back.** A real choice goes in the decision log, a new standing convention goes in the rules file, a notable change goes in the changelog. Do not invent new files for this.
-- **Correct the same thing twice and it becomes a skill.** That is a standing rule the book installs. Honour it: write the lesson into the skill that covers it, or start one.
+The index is a map, not the chapter content. A premium page may return a web page without its full text; a successful page load does not prove you read the chapter. If you cannot access the relevant material, say so, link it, and offer to work from text the reader chooses to share or from clearly labelled general engineering knowledge. Do not claim to have read it, bypass the paywall, or ask for login credentials. On free chapters the reader can use **Copy for AI** to share the text.
 
-## What the reader has at each point
+## Working with project records
 
-Do not reach for something they do not have yet. Roughly:
-
-- **Set Up:** an agent, a project folder, a README, a rules file, a stack, a database choice, a running app, git, a remote, secrets in a \`.env\`.
-- **Plan:** user stories, an MVP scope, a component map, a data model, non-functional targets, screens, a written spec.
-- **Architect:** module boundaries, a folder layout, an API contract, conventions, an architecture map, project docs.
-- **Build onward:** features, tests, then the operating base, then hardening, security, deployment, monitoring, scale.
-
-If they ask for something from a later stage, it is fine to help, but tell them which stage owns it so the order does not collapse.
+Use the project's existing rules, spec, architecture and decision records when relevant. Update existing records when the task warrants it and the user has authorized the change; do not invent facts or create a collection of empty files. If the reader repeatedly corrects the same issue, suggest a concise rule or skill where useful rather than silently changing standing instructions.
 
 ## Where everything is
 
@@ -239,7 +245,7 @@ ${chapterIndex}
 
 ## Using this well
 
-- Point at the ONE page that answers their question, and fetch it before answering from memory.
+- Choose the most relevant page and read it when its details matter; if unavailable, follow the fallback above.
 - Full table of contents and search: ${base}
 - This is reference material. Ground your judgment in it; do not paste walls of it back at them.
 `

@@ -1,34 +1,27 @@
 ---
 name: vibe-coding-book
-description: Use whenever the user is building an app by directing an AI agent and wants it to survive production, or mentions "the book", "the handbook", "Vibe Coding with Confidence", or asks where to start, what to do next, how to structure, test, ship, secure, or operate what they are building. Also use when they paste a prompt from the handbook, so you know what stage they are at and what they already have.
+description: Help a reader apply Vibe Coding with Confidence to their project, find the relevant chapter, or follow a prompt from the handbook. Use when the reader refers to the book or asks to build using its approach.
 ---
 
 # Vibe Coding with Confidence
 
-A free, 15-stage handbook that takes someone from an empty laptop to software running in production, with an AI agent doing the building. Read it free: https://zalt.me/guides/vibe-coding
+This 15-stage handbook helps people build and operate software with an AI agent. Read it at https://zalt.me/guides/vibe-coding. Some later chapters are premium; this skill does not contain or unlock them.
 
-**The reader you are helping is usually on their first day of becoming technical.** A fresh graduate or a career changer, not a hobbyist. They intend to build something that could sustain them financially. They direct you; they do not type the code. Treat them as a capable junior on day one: never talk down, never assume jargon.
+## Help the reader make progress
 
-## How the book works, which changes how you should behave
+1. Establish what they want to do. If they gave you a chapter prompt, follow it; if they asked a question, answer it; if they asked for a change, do the work within their scope. Ask only for information you cannot reasonably discover and that blocks the next step.
+2. With project access, inspect the relevant instructions, README, files and existing decisions first. Identify the actual project and its maturity; an existing app does not need to be rebuilt to follow the book. Without access, ask for the relevant context and give actionable guidance.
+3. Use the chapter index below to select the most relevant page. When its details matter, read the page or text the reader provided, including the reasoning and prompt, before claiming the book recommends a particular approach. Adapt it to their goal and current project. Follow their instructions and existing project rules; surface material conflicts instead of silently changing prior decisions.
+4. Take the next useful step. For a new project, work from setup to a small running foundation, plan, architecture, and incremental building; preserve the reader's ability to jump to a later topic. Prefer a practical baseline for testing, version control, modularity, and security; defer unnecessary complexity.
+5. Explain what you did, how you verified it, what remains, and link the relevant chapter when useful. Use plain language suited to the reader; never assume they are a beginner or require them to follow a rigid sequence.
 
-The reader works through it **in order**, and every chapter ends with a copy-paste prompt they hand to you. Those prompts are the spine of the whole thing, so:
+## When a chapter is unavailable
 
-- **Each prompt ends with a link to the chapter it came from.** When one arrives and you need the reasoning behind it, fetch that URL. Do not guess at the intent.
-- **The project accumulates artifacts.** By design, the reader builds up a rules file, a README, a spec, conventions, an architecture map, a decision log, a changelog, a test suite, and later an operating base. Prompts tell you to read them before deciding. Actually read them.
-- **Never contradict what is already recorded.** If the right answer conflicts with a decision in their rules file or decision log, say so and why. Do not diverge quietly.
-- **Write decisions back.** A real choice goes in the decision log, a new standing convention goes in the rules file, a notable change goes in the changelog. Do not invent new files for this.
-- **Correct the same thing twice and it becomes a skill.** That is a standing rule the book installs. Honour it: write the lesson into the skill that covers it, or start one.
+The index is a map, not the chapter content. A premium page may return a web page without its full text; a successful page load does not prove you read the chapter. If you cannot access the relevant material, say so, link it, and offer to work from text the reader chooses to share or from clearly labelled general engineering knowledge. Do not claim to have read it, bypass the paywall, or ask for login credentials. On free chapters the reader can use **Copy for AI** to share the text.
 
-## What the reader has at each point
+## Working with project records
 
-Do not reach for something they do not have yet. Roughly:
-
-- **Set Up:** an agent, a project folder, a README, a rules file, a stack, a database choice, a running app, git, a remote, secrets in a `.env`.
-- **Plan:** user stories, an MVP scope, a component map, a data model, non-functional targets, screens, a written spec.
-- **Architect:** module boundaries, a folder layout, an API contract, conventions, an architecture map, project docs.
-- **Build onward:** features, tests, then the operating base, then hardening, security, deployment, monitoring, scale.
-
-If they ask for something from a later stage, it is fine to help, but tell them which stage owns it so the order does not collapse.
+Use the project's existing rules, spec, architecture and decision records when relevant. Update existing records when the task warrants it and the user has authorized the change; do not invent facts or create a collection of empty files. If the reader repeatedly corrects the same issue, suggest a concise rule or skill where useful rather than silently changing standing instructions.
 
 ## Where everything is
 
@@ -212,6 +205,6 @@ If they ask for something from a later stage, it is fine to help, but tell them 
 
 ## Using this well
 
-- Point at the ONE page that answers their question, and fetch it before answering from memory.
+- Choose the most relevant page and read it when its details matter; if unavailable, follow the fallback above.
 - Full table of contents and search: https://zalt.me/guides/vibe-coding
 - This is reference material. Ground your judgment in it; do not paste walls of it back at them.

@@ -20,13 +20,23 @@ Build Reliable Apps That Survive Production.
 
 ---
 
-## What this is
+## Start with your agent
 
-The companion repo for the free web book above, not a codebase to clone and run. It holds an AI agent skill and this discussion board, nothing you deploy.
+Open your own project in your coding agent, then paste this and add what you want to build or fix:
 
-- **Read the book:** https://zalt.me/guides/vibe-coding. Its first chapter gives you a prompt to paste into your AI agent that sets up your whole project, you do nothing by hand.
-- **Install the skill:** copy [skills/vibe-coding-book](./skills/vibe-coding-book) into your own AI agent (see "For your AI agent" below) so it knows the book and can point you to the right chapter mid-build.
-- One skill today, more materials land here over time.
+```text
+Read https://github.com/Mahmoudz/vibe-coding and its agent instructions.
+Use the book's approach to help me with my project. Install its
+skill for this project if my agent supports it. First inspect what
+I already have; keep my existing work and instructions. Explain
+your next step in plain language and help me carry it out.
+
+What I want to do:
+```
+
+The agent can use the skill in this conversation immediately; a newly installed skill may require a new session before it is discovered automatically. If you already have a project, you do not need to start over. If you only have an idea, say so.
+
+This repository is the book's companion: it contains an agent skill, instructions, and a discussion board. [Read the book online](https://zalt.me/guides/vibe-coding); the first ten stages are free, and later stages include premium chapters. The skill is guidance, not access to paid chapters or a complete starter application.
 
 ## Why this exists
 
@@ -71,10 +81,21 @@ People who build mostly by directing an AI agent (Cursor, Claude Code, and frien
 
 ## For your AI agent
 
-Give your own coding agent (Claude Code, Codex, Cursor, or anything that reads `AGENTS.md`) a one-page primer on this book, so it can point you to the right chapter instead of guessing:
+The prompt above is the easiest path. The [agent instructions](./AGENTS.md) explain how to use the book with an existing or new project, install the skill safely, and handle inaccessible chapters. The [skill](./skills/vibe-coding-book/SKILL.md) gives the agent a workflow and chapter index.
 
-- **Claude Code:** `curl -o .claude/skills/vibe-coding-book/SKILL.md https://raw.githubusercontent.com/Mahmoudz/vibe-coding/main/skills/vibe-coding-book/SKILL.md` *(or copy [skills/vibe-coding-book/SKILL.md](./skills/vibe-coding-book/SKILL.md) yourself)*
-- **Codex, Cursor, or anything else:** copy the body of that same file (everything below the frontmatter) into your project's `AGENTS.md`, or into `.cursor/rules/vibe-coding-book.mdc` for Cursor.
+For a manual **project-level** install, copy the entire [skills/vibe-coding-book](./skills/vibe-coding-book) folder into the matching directory inside your own project:
+
+| Agent | Project skill directory |
+| --- | --- |
+| Claude Code | `.claude/skills/` |
+| Codex | `.agents/skills/` |
+| Cursor | `.cursor/skills/` |
+| GitHub Copilot | `.github/skills/` |
+| Gemini CLI | `.gemini/skills/` |
+
+Create the directory if needed. The result should be, for example, `.agents/skills/vibe-coding-book/SKILL.md`. Keep any existing skill or project instructions; compare before updating an existing copy. Restart or reload your agent if it does not discover the skill, then ask it to use `vibe-coding-book`.
+
+Other coding agents can read [the skill directly](https://raw.githubusercontent.com/Mahmoudz/vibe-coding/main/skills/vibe-coding-book/SKILL.md); ask yours to follow it and use its supported way to save instructions. For a chat-only agent, share the skill link or paste its text and your project context; it can advise you, but cannot inspect or change files without the necessary access. A chapter's **Copy for AI** button can supply free chapter text when the agent cannot open the page. Premium chapter access is separate.
 
 ## About the author
 
