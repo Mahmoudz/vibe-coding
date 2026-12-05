@@ -119,6 +119,10 @@ If you'd rather start from a working one, there may be a shortcut: the author ru
 
 ![A page from inside the book](https://zalt.me/images/guides/vibe-coding-preview.jpg)
 
+### The Handbook Series
+
+[![The Handbook Series: a practical series for builders](https://zalt.me/images/guides/handbook-series-collection.png)](https://zalt.me/guides)
+
 ## License
 
 Use anything here to build whatever you want, including commercial products. Just don't resell or redistribute the materials themselves as a standalone product. The book's text is not in this repo and is all rights reserved. See [LICENSE](./LICENSE).
