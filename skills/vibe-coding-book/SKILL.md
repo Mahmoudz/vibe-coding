@@ -40,7 +40,10 @@ If they ask for something from a later stage, it is fine to help, but tell them 
 - **Set Up**
   - Workspace: Let's Start Vibe Coding — https://zalt.me/guides/vibe-coding/setup/set-up-your-workspace
   - Agent: Meeting Your AI — https://zalt.me/guides/vibe-coding/setup/meet-your-ai-agent
+  - The System: What You Are Really Building — https://zalt.me/guides/vibe-coding/setup/the-system
   - Rules: How the Agent Should Behave — https://zalt.me/guides/vibe-coding/setup/agent-rules
+  - Existing Code: If You Already Started — https://zalt.me/guides/vibe-coding/setup/existing-code
+  - Platform: What You Are Actually Building — https://zalt.me/guides/vibe-coding/setup/choosing-your-platform
   - Stack: What to Build It With — https://zalt.me/guides/vibe-coding/setup/choosing-your-stack
   - Database Type: Which Database You Need — https://zalt.me/guides/vibe-coding/setup/choosing-a-database
   - Scaffolding: Blank Screen to Running App — https://zalt.me/guides/vibe-coding/setup/scaffolding
@@ -64,6 +67,8 @@ If they ask for something from a later stage, it is fine to help, but tell them 
   - API Design: Contracts That Last — https://zalt.me/guides/vibe-coding/architect/api-design
   - Integrations: Wrap the Services You Depend On — https://zalt.me/guides/vibe-coding/architect/third-party-boundaries
   - Conventions: Naming Things Consistently — https://zalt.me/guides/vibe-coding/architect/conventions-and-naming
+  - Configuration: The Knobs You Will Turn — https://zalt.me/guides/vibe-coding/architect/configuration
+  - Enforcement: Make the Wrong Thing Impossible — https://zalt.me/guides/vibe-coding/architect/enforcement
   - Handoff: Teaching the AI the Layout — https://zalt.me/guides/vibe-coding/architect/architecture-handoff
   - Docs: Writing for Humans and AI — https://zalt.me/guides/vibe-coding/architect/documentation
 - **Build**
@@ -84,6 +89,7 @@ If they ask for something from a later stage, it is fine to help, but tell them 
   - Code Quality: What Makes It Good — https://zalt.me/guides/vibe-coding/read/code-quality
 - **Amplify**
   - Model Calls: Talking to a Model — https://zalt.me/guides/vibe-coding/amplify/talking-to-a-model
+  - Prompt Files: Managed Like Code, Stored Like Docs — https://zalt.me/guides/vibe-coding/amplify/managing-prompts
   - RAG: Giving the Model Your Data — https://zalt.me/guides/vibe-coding/amplify/giving-the-model-your-data
   - AI Agents: Agents in Your Product — https://zalt.me/guides/vibe-coding/amplify/agents-in-your-product
   - AI Workflows: Chaining the Steps — https://zalt.me/guides/vibe-coding/amplify/ai-workflows
@@ -122,6 +128,7 @@ If they ask for something from a later stage, it is fine to help, but tell them 
   - Work Board: One List You Both Share — https://zalt.me/guides/vibe-coding/ai-os/work-board
   - Reporting: Commands and What Comes Back — https://zalt.me/guides/vibe-coding/ai-os/reports-and-commands
   - Ledger: One Log of Everything — https://zalt.me/guides/vibe-coding/ai-os/event-ledger
+  - Workflow: The Path Every Task Follows — https://zalt.me/guides/vibe-coding/ai-os/task-workflow
   - Triggers: React Instead of Waiting — https://zalt.me/guides/vibe-coding/ai-os/triggers
   - Autopilot: The System That Runs Itself — https://zalt.me/guides/vibe-coding/ai-os/the-autopilot
 - **Harden**
@@ -137,12 +144,15 @@ If they ask for something from a later stage, it is fine to help, but tell them 
   - Why Secure: Working Code Isn't Safe Code — https://zalt.me/guides/vibe-coding/secure/security
   - Attack Surface: Where They'll Get In — https://zalt.me/guides/vibe-coding/secure/attack-surface *(premium)*
   - Auth & Tokens: Who Gets In, and How — https://zalt.me/guides/vibe-coding/secure/auth-and-tokens *(premium)*
+  - Permissions: Who May Touch What — https://zalt.me/guides/vibe-coding/secure/permissions *(premium)*
   - Validation: Trusting No Input — https://zalt.me/guides/vibe-coding/secure/validating-input *(premium)*
   - Common Attacks: The Ones Worth Knowing — https://zalt.me/guides/vibe-coding/secure/common-attacks *(premium)*
   - Leaks: What Never Goes in the Repo — https://zalt.me/guides/vibe-coding/secure/secrets-and-leaks *(premium)*
   - Supply Chain: The Code You Didn't Write — https://zalt.me/guides/vibe-coding/secure/supply-chain *(premium)*
   - Agent Security: Injection and Tool Access — https://zalt.me/guides/vibe-coding/secure/securing-your-agent *(premium)*
+  - Approvals: Gate the Action, Not the Intent — https://zalt.me/guides/vibe-coding/secure/gating-agent-actions *(premium)*
   - Access: Your Admin Panel Isn't Public — https://zalt.me/guides/vibe-coding/secure/locking-down-access *(premium)*
+  - Scanning: One Command, Every Surface — https://zalt.me/guides/vibe-coding/secure/security-scanning *(premium)*
   - Testing: Scanners and a Real Pentest — https://zalt.me/guides/vibe-coding/secure/security-testing *(premium)*
   - Disclosure: Invite the Good Hackers — https://zalt.me/guides/vibe-coding/secure/responsible-disclosure *(premium)*
   - Audit: Check It, Then Get a Review — https://zalt.me/guides/vibe-coding/secure/security-audit *(premium)*
@@ -166,16 +176,26 @@ If they ask for something from a later stage, it is fine to help, but tell them 
   - Secrets: Keys and Passwords, Live — https://zalt.me/guides/vibe-coding/ship/secrets-in-production *(premium)*
   - Scripts: One Command per Operation — https://zalt.me/guides/vibe-coding/ship/scripts-for-every-operation *(premium)*
   - CI/CD: Automating the Deploy — https://zalt.me/guides/vibe-coding/ship/automating-your-deployment *(premium)*
+  - GitOps: Let the Repo Run the Cluster — https://zalt.me/guides/vibe-coding/ship/gitops *(premium)*
   - Releases: Safe Rollouts and Rollbacks — https://zalt.me/guides/vibe-coding/ship/safe-releases-and-rollbacks *(premium)*
+  - Verification: Prove the Deploy Worked — https://zalt.me/guides/vibe-coding/ship/deploy-verification *(premium)*
 - **Operate**
   - Logging: Leaving a Trail — https://zalt.me/guides/vibe-coding/operate/logging
   - Observability: Seeing Inside Your App — https://zalt.me/guides/vibe-coding/operate/observability *(premium)*
+  - Admin Screen: The Screen You Run It From — https://zalt.me/guides/vibe-coding/operate/admin-dashboard *(premium)*
+  - Traceability: From a Number Back to the Change — https://zalt.me/guides/vibe-coding/operate/tracking-changes *(premium)*
+  - Verdicts: Did the Change Actually Work — https://zalt.me/guides/vibe-coding/operate/closing-the-loop *(premium)*
   - Alerting: Monitoring and Getting Paged — https://zalt.me/guides/vibe-coding/operate/monitoring-and-alerts *(premium)*
   - Targets: Decide What Healthy Means — https://zalt.me/guides/vibe-coding/operate/reliability-targets *(premium)*
+  - Cluster Health: Measure the Servers Under Your App — https://zalt.me/guides/vibe-coding/operate/cluster-health *(premium)*
+  - Live Evals: Grading Real Traffic — https://zalt.me/guides/vibe-coding/operate/live-evals *(premium)*
+  - Eval Trust: Is the Number Lying? — https://zalt.me/guides/vibe-coding/operate/eval-trust *(premium)*
+  - Outcomes: Did They Get What They Came For? — https://zalt.me/guides/vibe-coding/operate/customer-outcomes *(premium)*
   - Backups: Disaster Recovery — https://zalt.me/guides/vibe-coding/operate/backups-and-disaster-recovery *(premium)*
   - Incidents: Maintenance When Things Break — https://zalt.me/guides/vibe-coding/operate/maintenance-and-incidents *(premium)*
   - Cost: Watching the Bill — https://zalt.me/guides/vibe-coding/operate/watching-the-bill *(premium)*
   - Automation: Letting It Run Itself — https://zalt.me/guides/vibe-coding/operate/automation *(premium)*
+  - Pulse: The Whole Business in One Report — https://zalt.me/guides/vibe-coding/operate/pulse-report *(premium)*
 - **Scale**
   - Bottlenecks: Finding the Limits — https://zalt.me/guides/vibe-coding/scale/bottlenecks
   - Performance: Speed and Accessibility — https://zalt.me/guides/vibe-coding/scale/accessibility-and-performance *(premium)*
@@ -186,6 +206,7 @@ If they ask for something from a later stage, it is fine to help, but tell them 
   - Capacity: Staying Ahead of Growth — https://zalt.me/guides/vibe-coding/scale/capacity-planning *(premium)*
   - Rate Limits: Cap the Load You Accept — https://zalt.me/guides/vibe-coding/scale/rate-limiting *(premium)*
   - Optimization: The Improvement Loop — https://zalt.me/guides/vibe-coding/scale/the-improvement-loop *(premium)*
+  - Experiments: Gate First, Then Test — https://zalt.me/guides/vibe-coding/scale/running-experiments *(premium)*
   - Expertise: When to Call a Pro — https://zalt.me/guides/vibe-coding/scale/when-to-call-a-pro *(premium)*
   - What Next: Beyond the Software — https://zalt.me/guides/vibe-coding/scale/beyond-the-software
 

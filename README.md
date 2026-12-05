@@ -10,7 +10,7 @@
 
 Build Reliable Apps That Survive Production.
 
-[![Free to read](https://img.shields.io/badge/read-free-16a34a)](https://zalt.me/guides/vibe-coding) [![Web book](https://img.shields.io/badge/format-web%20book-111)](https://zalt.me/guides/vibe-coding) [![Chapters](https://img.shields.io/badge/chapters-15-2563eb)](https://zalt.me/guides/vibe-coding) [![Pages](https://img.shields.io/badge/pages-140-16a34a)](https://zalt.me/guides/vibe-coding) [![Prompts](https://img.shields.io/badge/prompts-100%2B-f59e0b)](https://zalt.me/guides/vibe-coding) [![Discussions](https://img.shields.io/github/discussions/Mahmoudz/vibe-coding?color=6d28d9&label=discussions)](../../discussions)
+[![Free to read](https://img.shields.io/badge/read-free-16a34a)](https://zalt.me/guides/vibe-coding) [![Web book](https://img.shields.io/badge/format-web%20book-111)](https://zalt.me/guides/vibe-coding) [![Chapters](https://img.shields.io/badge/chapters-15-2563eb)](https://zalt.me/guides/vibe-coding) [![Pages](https://img.shields.io/badge/pages-161-16a34a)](https://zalt.me/guides/vibe-coding) [![Prompts](https://img.shields.io/badge/prompts-100%2B-f59e0b)](https://zalt.me/guides/vibe-coding) [![Discussions](https://img.shields.io/github/discussions/Mahmoudz/vibe-coding?color=6d28d9&label=discussions)](../../discussions)
 
 ### [Read it free online →](https://zalt.me/guides/vibe-coding)
 
@@ -59,8 +59,8 @@ People who build mostly by directing an AI agent (Cursor, Claude Code, and frien
 | **10** | [**Harden**](https://zalt.me/guides/vibe-coding/harden) | Round out the real product: interface, accounts, data changes, reliability, and clean code. |
 | **11** | [**Secure**](https://zalt.me/guides/vibe-coding/secure) | Learn what to protect and how to make your AI lock it down. No security degree required. |
 | **12** | [**Protect**](https://zalt.me/guides/vibe-coding/protect) | The moment you have real users, their data is your responsibility. Do it right. |
-| **13** | [**Ship**](https://zalt.me/guides/vibe-coding/ship) | Deploy to real infrastructure with environments, CI/CD, and releases you can roll back. |
-| **14** | [**Operate**](https://zalt.me/guides/vibe-coding/operate) | Keep it alive: logging, observability, alerting, backups, and incident response. |
+| **13** | [**Ship**](https://zalt.me/guides/vibe-coding/ship) | Deploy to real infrastructure with environments, CI/CD, GitOps, and releases you can roll back. |
+| **14** | [**Operate**](https://zalt.me/guides/vibe-coding/operate) | Keep it alive: logging, observability, alerting, cluster health, live evals, backups, and incident response. |
 | **15** | [**Scale**](https://zalt.me/guides/vibe-coding/scale) | Grow it to handle real traffic and data without blowing the budget or the database. |
 
 ### The shape of it
