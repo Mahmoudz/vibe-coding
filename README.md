@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://zalt.me/images/books/vibe-coding-cover.png" alt="Vibe Coding with Confidence" width="440" />
+<img src="https://zalt.me/images/books/vibe-coding-cover.png" alt="Vibe Coding with Confidence" width="280" />
 
 # Vibe Coding with Confidence
 
@@ -25,7 +25,7 @@ Build Reliable Apps That Survive Production.
 Open your own project in your coding agent, then paste this and add what you want to build or fix:
 
 ```text
-Read https://github.com/Mahmoudz/vibe-coding and its agent instructions.
+Read https://zalt.me/guides/vibe-coding/agents.md and https://github.com/Mahmoudz/vibe-coding.
 Use the book's approach to help me with my project. Install its
 skill for this project if my agent supports it. First inspect what
 I already have; keep my existing work and instructions. Explain
@@ -36,7 +36,31 @@ What I want to do:
 
 The agent can use the skill in this conversation immediately; a newly installed skill may require a new session before it is discovered automatically. If you already have a project, you do not need to start over. If you only have an idea, say so.
 
-This repository is the book's companion: it contains an agent skill, instructions, and a discussion board. [Read the book online](https://zalt.me/guides/vibe-coding); the first ten stages are free, and later stages include premium chapters. The skill is guidance, not access to paid chapters or a complete starter application.
+That is all you have to do. Your agent will offer to set the rest up.
+
+### Or set it up yourself
+
+**1. One line in your agent's instructions.** Add this to your project's `CLAUDE.md`, `AGENTS.md` or whatever your agent reads, under what is already there:
+
+```text
+When planning, building, testing or shipping, consult the handbook: https://zalt.me/guides/vibe-coding/agents.md
+```
+
+**2. Optional: connect the MCP server**, so your agent can search and read chapters itself. No key needed for free chapters. For Claude Code:
+
+```bash
+claude mcp add --transport http vibe-coding https://1hn5qvb1va.execute-api.us-west-1.amazonaws.com/mcp
+```
+
+Other agents take the same address as an HTTP MCP server.
+
+### Free and premium
+
+[The book](https://zalt.me/guides/vibe-coding) is free for the first ten stages: enough to take an idea to a working, tested app. Later stages include premium chapters on running it for real: security, user data, delivery and releases, operations and scale. You do not need them on day one. Get them when you are going to production and it has to stay up.
+
+If you bought premium, open [the book page](https://zalt.me/guides/vibe-coding#agent-mcp) in the browser you bought it in, create your key, and your agent can read those chapters through the MCP server too.
+
+This repository is the book's companion: it contains an agent skill, instructions, and a discussion board. The skill is guidance, not access to paid chapters or a complete starter application.
 
 ## Why this exists
 
@@ -118,10 +142,6 @@ If you'd rather start from a working one, there may be a shortcut: the author ru
 ### Inside the book
 
 ![A page from inside the book](https://zalt.me/images/guides/vibe-coding-preview.jpg)
-
-### The Handbook Series
-
-[![The Handbook Series: a practical series for builders](https://zalt.me/images/guides/handbook-series-collection.png)](https://zalt.me/guides)
 
 ## License
 

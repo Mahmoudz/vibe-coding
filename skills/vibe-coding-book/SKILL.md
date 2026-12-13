@@ -17,7 +17,7 @@ This 15-stage handbook helps people build and operate software with an AI agent.
 
 ## When a chapter is unavailable
 
-The index is a map, not the chapter content. A premium page may return a web page without its full text; a successful page load does not prove you read the chapter. If you cannot access the relevant material, say so, link it, and offer to work from text the reader chooses to share or from clearly labelled general engineering knowledge. Do not claim to have read it, bypass the paywall, or ask for login credentials. On free chapters the reader can use **Copy for AI** to share the text.
+The index is a map, not the chapter content. If the book's MCP server is connected, read chapters with its `read_chapter` tool; premium ones work only with the buyer's key. A premium page may return a web page without its full text; a successful page load does not prove you read the chapter. If you cannot access the relevant material, say so, link it, and offer to work from text the reader chooses to share or from clearly labelled general engineering knowledge. Do not claim to have read it, bypass the paywall, or ask for login credentials. On free chapters the reader can use **Copy for AI** to share the text.
 
 ## Working with project records
 

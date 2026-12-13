@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url'
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(HERE, '..')
 
+// The handbook's MCP server (serverless/premium/mcp.mjs in the website repo).
+const MCP_URL = 'https://1hn5qvb1va.execute-api.us-west-1.amazonaws.com/mcp'
 const BOOK_DIR =
   process.env.BOOK_DIR ||
   path.resolve(REPO, '../personal-website/src/content/books/vibe-coding')
@@ -109,7 +111,7 @@ ${TAGLINE}.
 Open your own project in your coding agent, then paste this and add what you want to build or fix:
 
 \`\`\`text
-Read https://github.com/${REPO_SLUG} and its agent instructions.
+Read ${base}/agents.md and https://github.com/${REPO_SLUG}.
 Use the book's approach to help me with my project. Install its
 skill for this project if my agent supports it. First inspect what
 I already have; keep my existing work and instructions. Explain
@@ -120,7 +122,31 @@ What I want to do:
 
 The agent can use the skill in this conversation immediately; a newly installed skill may require a new session before it is discovered automatically. If you already have a project, you do not need to start over. If you only have an idea, say so.
 
-This repository is the book's companion: it contains an agent skill, instructions, and a discussion board. [Read the book online](${base}); the first ten stages are free, and later stages include premium chapters. The skill is guidance, not access to paid chapters or a complete starter application.
+That is all you have to do. Your agent will offer to set the rest up.
+
+### Or set it up yourself
+
+**1. One line in your agent's instructions.** Add this to your project's \`CLAUDE.md\`, \`AGENTS.md\` or whatever your agent reads, under what is already there:
+
+\`\`\`text
+When planning, building, testing or shipping, consult the handbook: ${base}/agents.md
+\`\`\`
+
+**2. Optional: connect the MCP server**, so your agent can search and read chapters itself. No key needed for free chapters. For Claude Code:
+
+\`\`\`bash
+claude mcp add --transport http vibe-coding ${MCP_URL}
+\`\`\`
+
+Other agents take the same address as an HTTP MCP server.
+
+### Free and premium
+
+[The book](${base}) is free for the first ten stages: enough to take an idea to a working, tested app. Later stages include premium chapters on running it for real: security, user data, delivery and releases, operations and scale. You do not need them on day one. Get them when you are going to production and it has to stay up.
+
+If you bought premium, open [the book page](${base}#agent-mcp) in the browser you bought it in, create your key, and your agent can read those chapters through the MCP server too.
+
+This repository is the book's companion: it contains an agent skill, instructions, and a discussion board. The skill is guidance, not access to paid chapters or a complete starter application.
 
 ## Why this exists
 
@@ -233,7 +259,7 @@ This ${stageNum}-stage handbook helps people build and operate software with an 
 
 ## When a chapter is unavailable
 
-The index is a map, not the chapter content. A premium page may return a web page without its full text; a successful page load does not prove you read the chapter. If you cannot access the relevant material, say so, link it, and offer to work from text the reader chooses to share or from clearly labelled general engineering knowledge. Do not claim to have read it, bypass the paywall, or ask for login credentials. On free chapters the reader can use **Copy for AI** to share the text.
+The index is a map, not the chapter content. If the book's MCP server is connected, read chapters with its \`read_chapter\` tool; premium ones work only with the buyer's key. A premium page may return a web page without its full text; a successful page load does not prove you read the chapter. If you cannot access the relevant material, say so, link it, and offer to work from text the reader chooses to share or from clearly labelled general engineering knowledge. Do not claim to have read it, bypass the paywall, or ask for login credentials. On free chapters the reader can use **Copy for AI** to share the text.
 
 ## Working with project records
 
