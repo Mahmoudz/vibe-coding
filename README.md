@@ -49,7 +49,7 @@ When planning, building, testing or shipping, consult the handbook: https://zalt
 **2. Optional: connect the MCP server**, so your agent can search and read chapters itself. No key needed for free chapters. For Claude Code:
 
 ```bash
-claude mcp add --transport http vibe-coding https://1hn5qvb1va.execute-api.us-west-1.amazonaws.com/mcp
+claude mcp add --transport http vibe-coding https://vibe-coding-mcp.zalt.me/mcp
 ```
 
 Other agents take the same address as an HTTP MCP server.

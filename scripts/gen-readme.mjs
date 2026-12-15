@@ -13,7 +13,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(HERE, '..')
 
 // The handbook's MCP server (serverless/premium/mcp.mjs in the website repo).
-const MCP_URL = 'https://1hn5qvb1va.execute-api.us-west-1.amazonaws.com/mcp'
+const MCP_URL = 'https://vibe-coding-mcp.zalt.me/mcp'
 const BOOK_DIR =
   process.env.BOOK_DIR ||
   path.resolve(REPO, '../personal-website/src/content/books/vibe-coding')
