@@ -132,6 +132,7 @@ Use the project's existing rules, spec, architecture and decision records when r
   - Migrations: Changing the Database Safely — https://zalt.me/guides/vibe-coding/harden/database-migrations
   - Reliability: Handling Failure Gracefully — https://zalt.me/guides/vibe-coding/harden/making-it-reliable
   - Background Jobs: Do Slow Work in the Background — https://zalt.me/guides/vibe-coding/harden/background-jobs
+  - Payments: Make Payments Hold Up — https://zalt.me/guides/vibe-coding/harden/payments-that-hold-up
   - Refactoring: Paying Down AI Debt — https://zalt.me/guides/vibe-coding/harden/refactoring
 - **Secure**
   - Why Secure: Working Code Isn't Safe Code — https://zalt.me/guides/vibe-coding/secure/security
@@ -191,6 +192,7 @@ Use the project's existing rules, spec, architecture and decision records when r
   - Backups: Disaster Recovery — https://zalt.me/guides/vibe-coding/operate/backups-and-disaster-recovery *(premium)*
   - Incidents: Maintenance When Things Break — https://zalt.me/guides/vibe-coding/operate/maintenance-and-incidents *(premium)*
   - Cost: Watching the Bill — https://zalt.me/guides/vibe-coding/operate/watching-the-bill *(premium)*
+  - Credits: Bill AI Use in Your Own Credits — https://zalt.me/guides/vibe-coding/operate/credits-and-metering *(premium)*
   - Automation: Letting It Run Itself — https://zalt.me/guides/vibe-coding/operate/automation *(premium)*
   - Pulse: The Whole Business in One Report — https://zalt.me/guides/vibe-coding/operate/pulse-report *(premium)*
   - Synthetic customers: Send a Synthetic Customer Through Production — https://zalt.me/guides/vibe-coding/operate/synthetic-customers *(premium)*
