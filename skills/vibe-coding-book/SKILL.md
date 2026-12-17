@@ -190,6 +190,7 @@ Use the project's existing rules, spec, architecture and decision records when r
   - Cost: Watching the Bill — https://zalt.me/guides/vibe-coding/operate/watching-the-bill *(premium)*
   - Automation: Letting It Run Itself — https://zalt.me/guides/vibe-coding/operate/automation *(premium)*
   - Pulse: The Whole Business in One Report — https://zalt.me/guides/vibe-coding/operate/pulse-report *(premium)*
+  - Synthetic customers: Send a Synthetic Customer Through Production — https://zalt.me/guides/vibe-coding/operate/synthetic-customers *(premium)*
 - **Scale**
   - Bottlenecks: Finding the Limits — https://zalt.me/guides/vibe-coding/scale/bottlenecks
   - Performance: Speed and Accessibility — https://zalt.me/guides/vibe-coding/scale/accessibility-and-performance *(premium)*
