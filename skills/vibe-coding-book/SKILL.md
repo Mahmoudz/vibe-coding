@@ -161,6 +161,7 @@ Use the project's existing rules, spec, architecture and decision records when r
   - Compliance: Where the Legal Line Is — https://zalt.me/guides/vibe-coding/protect/compliance-and-the-legal-line *(premium)*
 - **Ship**
   - Deployment: Going to Production — https://zalt.me/guides/vibe-coding/ship/deploying-to-production
+  - Being found: Get Found by Search Engines and AI Agents — https://zalt.me/guides/vibe-coding/ship/being-found
   - Hosting: Where to Run It — https://zalt.me/guides/vibe-coding/ship/choosing-a-host *(premium)*
   - Domains: Your Real Address and the Padlock — https://zalt.me/guides/vibe-coding/ship/domains-dns-and-tls *(premium)*
   - Environments: Dev, Staging, Production — https://zalt.me/guides/vibe-coding/ship/dev-staging-production *(premium)*
