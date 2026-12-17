@@ -174,6 +174,8 @@ Use the project's existing rules, spec, architecture and decision records when r
   - GitOps: Let the Repo Run the Cluster — https://zalt.me/guides/vibe-coding/ship/gitops *(premium)*
   - Releases: Safe Rollouts and Rollbacks — https://zalt.me/guides/vibe-coding/ship/safe-releases-and-rollbacks *(premium)*
   - Verification: Prove the Deploy Worked — https://zalt.me/guides/vibe-coding/ship/deploy-verification *(premium)*
+  - Changelog: Show Users You Keep Improving — https://zalt.me/guides/vibe-coding/ship/changelog-and-roadmap
+  - One-click release: Release Every Platform With One Click — https://zalt.me/guides/vibe-coding/ship/release-everywhere
 - **Operate**
   - Logging: Leaving a Trail — https://zalt.me/guides/vibe-coding/operate/logging
   - Observability: Seeing Inside Your App — https://zalt.me/guides/vibe-coding/operate/observability *(premium)*
