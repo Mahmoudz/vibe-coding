@@ -148,6 +148,7 @@ Use the project's existing rules, spec, architecture and decision records when r
   - Scanning: One Command, Every Surface — https://zalt.me/guides/vibe-coding/secure/security-scanning *(premium)*
   - Testing: Scanners and a Real Pentest — https://zalt.me/guides/vibe-coding/secure/security-testing *(premium)*
   - Disclosure: Invite the Good Hackers — https://zalt.me/guides/vibe-coding/secure/responsible-disclosure *(premium)*
+  - Report log: Log Every Report, Credit Every Finder — https://zalt.me/guides/vibe-coding/secure/security-report-log *(premium)*
   - Audit: Check It, Then Get a Review — https://zalt.me/guides/vibe-coding/secure/security-audit *(premium)*
 - **Protect**
   - Responsibility: You Own What You Collect — https://zalt.me/guides/vibe-coding/protect/owning-user-data
