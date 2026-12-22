@@ -110,7 +110,7 @@ Use the project's existing rules, spec, architecture and decision records when r
   - 3 premium pages — https://zalt.me/guides/vibe-coding/harden
 - **Agentify**
   - Model Calls: Talking to a Model — https://zalt.me/guides/vibe-coding/amplify/talking-to-a-model
-  - Choosing a Model: Let Your Own Examples Pick the Model — https://zalt.me/guides/vibe-coding/amplify/choosing-a-model
+  - Choosing a Model: Let Examples Decide — https://zalt.me/guides/vibe-coding/amplify/choosing-a-model
   - Prompt Files: Managed Like Code, Stored Like Docs — https://zalt.me/guides/vibe-coding/amplify/managing-prompts
   - AI Agents: Agents in Your Product — https://zalt.me/guides/vibe-coding/amplify/agents-in-your-product
   - Agent Frameworks: Your Own Loop or a Framework — https://zalt.me/guides/vibe-coding/amplify/agent-frameworks
