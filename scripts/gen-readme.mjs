@@ -69,7 +69,7 @@ for (const part of book.parts) {
 // Scannable table: one row per part (not per chapter), numbered 01-N with the
 // Introduction left unnumbered. Part-level links, so adding/renaming/
 // reordering chapters inside a part never breaks it.
-const toc = ['| # | Stage | What you walk away with |', '|:---:|:---|:---|']
+const toc = ['| # | Chapter | What you walk away with |', '|:---:|:---|:---|']
 for (const s of stages) {
   const num = s.num === null ? '' : `**${String(s.num).padStart(2, '0')}**`
   toc.push(`| ${num} | [**${s.stage}**](${s.url}) | ${s.blurb} |`)
@@ -77,6 +77,7 @@ for (const s of stages) {
 
 const published = book.chapters.filter((c) => c.status === 'published').length
 const total = book.chapters.filter((c) => !c.hidden).length
+const freePages = book.chapters.filter((c) => !c.hidden && c.access === 'free').length
 const partCount = book.parts.filter(
   (part) => book.chapters.some((c) => c.part === part.id && !c.hidden),
 ).length
@@ -132,7 +133,7 @@ That is all you have to do. Your agent will offer to set the rest up.
 When planning, building, testing or shipping, consult the handbook: ${base}/agents.md
 \`\`\`
 
-**2. Optional: connect the MCP server**, so your agent can search and read chapters itself. No key needed for free chapters. For Claude Code:
+**2. Optional: connect the MCP server**, so your agent can search and read the book itself. No key needed for free pages. For Claude Code:
 
 \`\`\`bash
 claude mcp add --transport http vibe-coding ${MCP_URL}
@@ -142,11 +143,11 @@ Other agents take the same address as an HTTP MCP server.
 
 ### Free and premium
 
-[The book](${base}) is free for the first ten stages: enough to take an idea to a working, tested app. Later stages include premium chapters on running it for real: security, user data, delivery and releases, operations and scale. You do not need them on day one. Get them when you are going to production and it has to stay up.
+[The book](${base}) is free until your app is live: ${freePages} pages that take an idea to a working, tested app, online at your own address. From Architect on, each chapter then ends with premium pages, ${total - freePages} in all, that go deeper: building AI agents, closing security holes, safer releases, running it for real users. You do not need them on day one.
 
-If you bought premium, open [the book page](${base}#agent-mcp) in the browser you bought it in, create your key, and your agent can read those chapters through the MCP server too.
+If you bought premium, open [the book page](${base}#agent-mcp) in the browser you bought it in, create your key, and your agent can read those pages through the MCP server too.
 
-This repository is the book's companion: it contains an agent skill, instructions, and a discussion board. The skill is guidance, not access to paid chapters or a complete starter application.
+This repository is the book's companion: it contains an agent skill, instructions, and a discussion board. The skill is guidance, not access to paid pages or a complete starter application.
 
 ## Why this exists
 
@@ -156,13 +157,26 @@ A prompt only tells the AI what to do next. It doesn't give it memory, architect
 
 ## Who it's for
 
-People who build mostly by directing an AI agent (Cursor, Claude Code, and friends) and want apps that hold up in production, not demos that fall over. No CS degree assumed. If you can describe what you want and read what the agent gives back, you're in.
+Anyone who wants to build their own app with AI and keep it running. Find yourself here:
+
+- **You are new to software.** Start at the beginning. No degree and no code needed.
+- **You tried, and it fell apart.** You got a demo, then it broke or never got finished. See what was missing.
+- **You have an idea or a business, and no developer.** Learn what to build, what it costs, and when to call a professional.
+- **You are a developer filling in the other half.** Frontend to backend, or backend to product.
+- **You are an engineer new to AI.** Get output you can trust from agents, alone or with a team.
+- **You took over an app you did not write.** Understand it, make it safe, then change it.
+- **Your app is growing and it hurts.** Go to Operate, Measure and Scale.
+- **You want AI agents, or a business that runs itself.** Go straight to Agentify and Automate.
+
+The lessons come from building [Sistava](https://sistava.com), an AI agent platform. What you build with them is up to you.
+
+If all you need is a landing page, you do not need this book.
 
 ## What's inside
 
 [![Watch the trailer](https://img.youtube.com/vi/oSfCZ2kIglk/maxresdefault.jpg)](https://www.youtube.com/watch?v=oSfCZ2kIglk)
 
-[**▶ Watch the trailer on YouTube**](https://www.youtube.com/watch?v=oSfCZ2kIglk) · the complete arc, one stage per part, below:
+[**▶ Watch the trailer on YouTube**](https://www.youtube.com/watch?v=oSfCZ2kIglk) · the complete arc, chapter by chapter, below:
 
 ${toc.join('\n')}
 
@@ -170,7 +184,7 @@ ${toc.join('\n')}
 
 - The **first half** teaches you to build software like a senior engineer.
 - The **second half** teaches you how software stays alive without needing you.
-- Every stage ships with copy-paste-ready prompts, **100+** across the book, so you are never staring at a blank cursor.
+- Every chapter ships with copy-paste-ready prompts, **100+** across the book, so you are never staring at a blank cursor.
 
 ## For your AI agent
 
@@ -229,37 +243,38 @@ Written by [Mahmoud Zalt](${SITE}) · [zalt.me](${SITE})
 
 fs.writeFileSync(path.join(REPO, 'README.md'), readme)
 
-// Chapter-level index. A stage list only lets the agent say "read Architect";
+// Page-level index. A chapter list only lets the agent say "read Architect";
 // this lets it say "read this page", which is what the reader actually needs.
 const chapterIndex = stages
   .map((s) => {
-    const rows = s.chapters
-      .map((c) => `  - ${c.title} — ${c.url}${c.access === 'paid' ? ' *(premium)*' : ''}`)
-      .join('\n')
-    return `- **${s.stage}**\n${rows}`
+    // Premium titles stay hidden in every public list, so only their count is shown.
+    const rows = s.chapters.filter((c) => c.access !== 'paid').map((c) => `  - ${c.title} — ${c.url}`)
+    const premium = s.chapters.length - rows.length
+    if (premium) rows.push(`  - ${premium} premium page${premium > 1 ? 's' : ''} — ${s.url}`)
+    return `- **${s.stage}**\n${rows.join('\n')}`
   })
   .join('\n')
 
 const skill = `---
 name: vibe-coding-book
-description: Help a reader apply Vibe Coding with Confidence to their project, find the relevant chapter, or follow a prompt from the handbook. Use when the reader refers to the book or asks to build using its approach.
+description: Help a reader apply Vibe Coding with Confidence to their project, find the relevant page, or follow a prompt from the handbook. Use when the reader refers to the book or asks to build using its approach.
 ---
 
 # ${TITLE}
 
-This ${stageNum}-stage handbook helps people build and operate software with an AI agent. Read it at ${base}. Some later chapters are premium; this skill does not contain or unlock them.
+This ${stageNum}-chapter handbook helps people build and operate software with an AI agent. Read it at ${base}. From Architect on, each chapter ends with premium pages; this skill does not contain or unlock them.
 
 ## Help the reader make progress
 
-1. Establish what they want to do. If they gave you a chapter prompt, follow it; if they asked a question, answer it; if they asked for a change, do the work within their scope. Ask only for information you cannot reasonably discover and that blocks the next step.
+1. Establish what they want to do. If they gave you a prompt from the book, follow it; if they asked a question, answer it; if they asked for a change, do the work within their scope. Ask only for information you cannot reasonably discover and that blocks the next step.
 2. With project access, inspect the relevant instructions, README, files and existing decisions first. Identify the actual project and its maturity; an existing app does not need to be rebuilt to follow the book. Without access, ask for the relevant context and give actionable guidance.
-3. Use the chapter index below to select the most relevant page. When its details matter, read the page or text the reader provided, including the reasoning and prompt, before claiming the book recommends a particular approach. Adapt it to their goal and current project. Follow their instructions and existing project rules; surface material conflicts instead of silently changing prior decisions.
+3. Use the page index below to select the most relevant page. When its details matter, read the page or text the reader provided, including the reasoning and prompt, before claiming the book recommends a particular approach. Adapt it to their goal and current project. Follow their instructions and existing project rules; surface material conflicts instead of silently changing prior decisions.
 4. Take the next useful step. For a new project, work from setup to a small running foundation, plan, architecture, and incremental building; preserve the reader's ability to jump to a later topic. Prefer a practical baseline for testing, version control, modularity, and security; defer unnecessary complexity.
-5. Explain what you did, how you verified it, what remains, and link the relevant chapter when useful. Use plain language suited to the reader; never assume they are a beginner or require them to follow a rigid sequence.
+5. Explain what you did, how you verified it, what remains, and link the relevant page when useful. Use plain language suited to the reader; never assume they are a beginner or require them to follow a rigid sequence.
 
-## When a chapter is unavailable
+## When a page is unavailable
 
-The index is a map, not the chapter content. If the book's MCP server is connected, read chapters with its \`read_chapter\` tool; premium ones work only with the buyer's key. A premium page may return a web page without its full text; a successful page load does not prove you read the chapter. If you cannot access the relevant material, say so, link it, and offer to work from text the reader chooses to share or from clearly labelled general engineering knowledge. Do not claim to have read it, bypass the paywall, or ask for login credentials. On free chapters the reader can use **Copy for AI** to share the text.
+The index is a map, not the content. If the book's MCP server is connected, read pages with its \`read_chapter\` tool; premium ones work only with the buyer's key. A premium page may return a web page without its full text; a successful page load does not prove you read it. If you cannot access the relevant material, say so, link it, and offer to work from text the reader chooses to share or from clearly labelled general engineering knowledge. Do not claim to have read it, bypass the paywall, or ask for login credentials. On free pages the reader can use **Copy for AI** to share the text.
 
 ## Working with project records
 
@@ -280,5 +295,5 @@ const skillDir = path.join(REPO, 'skills', 'vibe-coding-book')
 fs.mkdirSync(skillDir, { recursive: true })
 fs.writeFileSync(path.join(skillDir, 'SKILL.md'), skill)
 
-console.log(`README.md written: ${published}/${total} chapters across ${partCount} parts.`)
-console.log(`skills/vibe-coding-book/SKILL.md written: ${stageNum} stages.`)
+console.log(`README.md written: ${published}/${total} pages across ${partCount} chapters.`)
+console.log(`skills/vibe-coding-book/SKILL.md written: ${stageNum} chapters.`)

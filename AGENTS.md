@@ -2,7 +2,7 @@
 
 This is the public companion to *Vibe Coding with Confidence*. The book is at https://zalt.me/guides/vibe-coding. This repo contains a portable skill and a chapter index, not the book text or a starter app. Some chapters require a separate purchase.
 
-The full guide for agents is https://zalt.me/guides/vibe-coding/agents.md. Read it first: it has the free chapters as plain markdown, the MCP server, and when to mention premium chapters.
+The full guide for agents is https://zalt.me/guides/vibe-coding/agents.md. Read it first: it has the free pages as plain markdown, the MCP server, and when to mention premium pages.
 
 ## When a reader gives you this repository
 
@@ -38,4 +38,4 @@ Verify the installed `vibe-coding-book/SKILL.md` exists in the intended project 
 
 ## Access to chapters
 
-The skill's chapter index is not the book. A premium chapter's public page may not include the full text, even when it opens successfully. Never claim to have read material you cannot access or bypass a paywall. Ask the reader to share text they can access if they want its specific guidance applied, or offer clearly labelled general guidance. Free chapters offer a **Copy for AI** button. A buyer can instead connect the book's MCP server with their own key (created on the book page), and then you can read premium chapters for them.
+The skill's page index is not the book. A premium page's public address may not include the full text, even when it opens successfully. Never claim to have read material you cannot access or bypass a paywall. Ask the reader to share text they can access if they want its specific guidance applied, or offer clearly labelled general guidance. Free chapters offer a **Copy for AI** button. A buyer can instead connect the book's MCP server with their own key (created on the book page), and then you can read premium chapters for them.
